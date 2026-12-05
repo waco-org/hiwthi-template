@@ -35,11 +35,15 @@ hiwthi: 1
 #   # Anything with no setting here goes in files/.config/hiwthi/local.bash
 #   # or local.zsh, sourced last (see examples/).
 
-# Per-user tools through mise, with their versions.
+# Per-user tools through mise, with their versions ("latest" means the
+# latest when first installed: Hiwthi installs what's missing, never
+# upgrades). Hiwthi uses the system's mise, or downloads its own.
+# Tools of your own go in ~/.config/mise/config.toml (mise use -g).
 # tools:
 #   gh: latest
 
-# Python versions and tools through uv.
+# Python versions and tools through uv, which Hiwthi takes from the system
+# or downloads, like mise. "python: {}" asks for uv alone.
 # python:
 #   versions: ["3.14"]
 #   tools: [tox]
