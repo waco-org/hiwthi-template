@@ -48,7 +48,8 @@ hiwthi: 1
 #   versions: ["3.14"]
 #   tools: [tox]
 
-# Per-user Flatpaks from Flathub.
+# Per-user Flatpaks from Flathub, by ID. Those installed system-wide aren't
+# installed again; on a system without flatpak the section is skipped.
 # flatpaks: []
 
 # gnome:
