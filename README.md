@@ -28,11 +28,17 @@ A file in `files/` whose name ends in `.age` is encrypted with
 [age](https://age-encryption.org/): Hiwthi decrypts it on the way, writes it without the
 suffix and makes it readable only by you (`files/.pypirc.age` becomes `~/.pypirc`).
 
-- Make a key once: `age-keygen -o key.txt`. It prints the public key (`age1…`).
-- Encrypt with the public key: `age -r age1… -o files/.pypirc.age ~/.pypirc`. Commit the
-  `.age` file only, never the plain one.
-- On each machine that should have the secrets, copy `key.txt` **by hand** to
-  `~/.config/hiwthi/key.txt` (mode 0600). **Never put the key in the repo.**
+- **Your key.** Run `hiwthi key` once: it makes the key, in
+  `~/.config/hiwthi/key.txt`, and asks for a passphrase to store a copy of it in your repo,
+  protected by that passphrase (`key.age`). Commit and push `key.age`.
+- **Encrypt** a file of your home with `hiwthi encrypt ~/.pypirc`: it writes
+  `files/.pypirc.age`. Run it again after changing the file. Commit the `.age` file only,
+  never the plain one.
+- **On another machine**, `hiwthi init` asks for the passphrase (Enter skips it), or run
+  `hiwthi key` later. Copying `key.txt` by hand works too.
+
+Your repo holds your key, protected only by the passphrase: **keep the repo private** and
+choose a long passphrase. Without Hiwthi, `age -d key.age` gives the key back.
 
 Machines without the key get everything else; the encrypted files are skipped.
 
